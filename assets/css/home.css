@@ -7,7 +7,6 @@
   --pen: #22408f;
   --ink: #26231f;
   --ink-2: #5d5850;
-  --hl: #fff27a;
   --tape: rgba(255, 236, 160, .78);
   --hand: "Kalam", "Bradley Hand", cursive;
   --scrawl: "Caveat", "Bradley Hand", cursive;
@@ -18,7 +17,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #1b1e24; --line: #2a3340; --margin: #6b3a3a; --pen: #9db7ff; --ink: #ece8df; --ink-2: #b4ada1;
-    --hl: rgba(255, 226, 90, .38); --tape: rgba(240, 220, 140, .45);
+    --tape: rgba(240, 220, 140, .45);
     color-scheme: dark;
   }
 }
@@ -54,7 +53,6 @@ h1, h2, p { margin: 0; }
 /* Intro */
 .hero { padding-block: clamp(32px, 7vw, 88px) 24px; }
 .hero h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(54px, 10vw, 124px); line-height: .95; }
-.hl { background: linear-gradient(transparent 42%, var(--hl) 42% 76%, transparent 76%); padding: 0 .08em; }
 .hero p { margin-top: 20px; font-size: clamp(19px, 2.3vw, 24px); max-width: 32ch; line-height: 1.4; }
 .scribble { font-family: var(--scrawl); color: var(--pen); font-size: 27px; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; transform: rotate(-3deg); }
 .scribble svg { width: 64px; height: 32px; flex: none; }
@@ -99,7 +97,20 @@ h1, h2, p { margin: 0; }
 
 .entry h2 { font-family: var(--hand); font-weight: 700; font-size: clamp(36px, 4.8vw, 50px); line-height: 1; display: flex; align-items: center; gap: 12px; }
 .entry h2 img { width: 40px; height: 40px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(38, 35, 31, .12); flex: none; }
-.kind { font-family: var(--scrawl); color: var(--pen); font-size: 25px; margin-top: 6px; }
+/* Status: the same three facts for every app. Stage is a track: building, beta, live. */
+.status { margin: 14px 0 0; display: grid; gap: 4px; font-size: 16px; }
+.status div { display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: 10px; }
+.status dt { font-family: var(--scrawl); color: var(--ink-2); font-size: 21px; line-height: 1.2; }
+.status dd { margin: 0; }
+.stage { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; row-gap: 4px; }
+.stage li { position: relative; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.stage li + li { margin-left: 30px; }
+.stage li::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.stage li + li::after { content: ""; position: absolute; left: -25px; top: 50%; width: 20px; height: 2px; background: var(--ink-2); opacity: .4; }
+.stage li.done, .stage li[aria-current="step"] { color: var(--pen); }
+.stage li.done::before { background: currentColor; }
+.stage li[aria-current="step"] { font-weight: 700; }
+.stage li[aria-current="step"]::before { background: currentColor; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px currentColor; }
 .why { margin-top: 12px; max-width: 46ch; line-height: 1.6; }
 .go { display: inline-block; margin-top: 14px; font-family: var(--hand); font-size: 21px; color: var(--pen); text-decoration: none; border-bottom: 2px solid var(--pen); }
 .go:hover { border-bottom-style: dashed; }

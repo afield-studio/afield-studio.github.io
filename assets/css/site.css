@@ -62,8 +62,6 @@ a { color: inherit; }
 .doc-head .crumb img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 0 0 1px var(--line); }
 .label { font-family: var(--scrawl); font-size: 26px; color: var(--pen); transform: rotate(-2deg); display: inline-block; }
 .doc-head h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(46px, 7.5vw, 88px); line-height: 1; margin: 18px 0 12px; }
-.doc-head h1 span { background: linear-gradient(transparent 46%, #fff27a 46% 80%, transparent 80%); padding: 0 .06em; }
-@media (prefers-color-scheme: dark) { .doc-head h1 span { background: linear-gradient(transparent 46%, rgba(255, 226, 90, .38) 46% 80%, transparent 80%); } }
 .doc-head .effective { margin: 0; font-size: 16px; color: var(--ink-soft); }
 
 /* Body */
