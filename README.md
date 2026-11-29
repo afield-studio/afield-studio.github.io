@@ -9,13 +9,11 @@ It's a static site (plain HTML, CSS, and a little JavaScript) served by GitHub P
 ## Structure
 
 ```
-index.html            Homepage: a notebook page with a short intro, then each app as a taped-on iPhone screenshot
-pillars/privacy/      Pillars privacy policy
-pillars/terms/        Pillars terms of use
-assets/css/home.css   Homepage styles
-assets/css/site.css   Legal page styles
-assets/js/main.js     Header border on scroll, footer year
-assets/img/           Studio mark, app icons, and app screenshots
+index.html             Homepage: a notebook page with a short intro, then each app with a screenshot carousel
+assets/css/home.css    Homepage styles
+assets/js/carousel.js  Screenshot carousels (swipe, dots, arrow keys; the caption follows the screen)
+assets/js/main.js      Footer year
+assets/img/            Studio mark, app icons, and app screenshots
 ```
 
 ## Preview locally
@@ -28,6 +26,5 @@ Then open http://localhost:8000.
 
 ## Adding a product
 
-1. Add an `<article class="entry">` to the apps list in `index.html`: a carousel of up to three iPhone-sized screenshots (`assets/img/<app>-1.webp` to `-3.webp`, 780×1688, status bar included), each with a handwritten caption in `data-caption` (for a desktop web app, add `wide` to the entry and `laptop` to the figure, with 1600-wide screenshots; set `--ratio` on the figure if they are not 16:10), the app name, a one-line kind, and why it was built.
-2. Put its icon and a screenshot in `assets/img/`.
-3. If it needs legal pages, copy `pillars/` to `<product>/`, rewrite the text, and link them from the homepage footer.
+1. Add an `<article class="entry">` to the apps list in `index.html`: a carousel of up to three iPhone-sized screenshots (`assets/img/<app>-1.webp` to `-3.webp`, 780×1688, status bar included), each with a handwritten caption in `data-caption` (for a desktop web app, add `wide` to the entry and `laptop` to the figure, with 1600-wide screenshots; set `--ratio` on the figure if they are not 16:10), the app name, its status block (platform, stage on the building/beta/live track, and where to get it), and why it was built.
+2. Put its icon and screenshots in `assets/img/`.
