@@ -84,7 +84,7 @@ h1, h2, p { margin: 0; }
 .entry:hover .phone.laptop { transform: rotate(0deg) translateY(-4px); }
 .laptop .device { width: 88%; padding: 12px 12px 14px; border-radius: 16px 16px 4px 4px; box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 24px 40px -26px rgba(38, 35, 31, .75); }
 .laptop .slides { border-radius: 3px; }
-.laptop .slides img { aspect-ratio: 16 / 10; object-position: top left; }
+.laptop .slides img { aspect-ratio: var(--ratio, 16 / 10); object-position: top left; }
 .laptop .base { display: block; width: 100%; height: 14px; margin-top: -1px; background: linear-gradient(#d4d4d8, #a1a1aa); border-radius: 2px 2px 12px 12px; box-shadow: 0 14px 24px -16px rgba(38, 35, 31, .7); }
 .laptop .base::before { content: ""; display: block; width: 18%; height: 5px; margin: 0 auto; background: #8e8e93; border-radius: 0 0 6px 6px; }
 .laptop figcaption { margin-top: 16px; }
