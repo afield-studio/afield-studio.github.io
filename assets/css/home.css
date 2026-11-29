@@ -7,7 +7,6 @@
   --pen: #22408f;
   --ink: #26231f;
   --ink-2: #5d5850;
-  --hl: #fff27a;
   --tape: rgba(255, 236, 160, .78);
   --hand: "Kalam", "Bradley Hand", cursive;
   --scrawl: "Caveat", "Bradley Hand", cursive;
@@ -18,7 +17,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #1b1e24; --line: #2a3340; --margin: #6b3a3a; --pen: #9db7ff; --ink: #ece8df; --ink-2: #b4ada1;
-    --hl: rgba(255, 226, 90, .38); --tape: rgba(240, 220, 140, .45);
+    --tape: rgba(240, 220, 140, .45);
     color-scheme: dark;
   }
 }
@@ -54,7 +53,6 @@ h1, h2, p { margin: 0; }
 /* Intro */
 .hero { padding-block: clamp(32px, 7vw, 88px) 24px; }
 .hero h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(54px, 10vw, 124px); line-height: .95; }
-.hl { background: linear-gradient(transparent 42%, var(--hl) 42% 76%, transparent 76%); padding: 0 .08em; }
 .hero p { margin-top: 20px; font-size: clamp(19px, 2.3vw, 24px); max-width: 32ch; line-height: 1.4; }
 .scribble { font-family: var(--scrawl); color: var(--pen); font-size: 27px; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; transform: rotate(-3deg); }
 .scribble svg { width: 64px; height: 32px; flex: none; }
@@ -67,19 +65,52 @@ h1, h2, p { margin: 0; }
   .entry { grid-template-columns: 280px minmax(0, 1fr); gap: 56px; }
   .entry:nth-child(even) { grid-template-columns: minmax(0, 1fr) 280px; }
   .entry:nth-child(even) .phone { order: 2; }
+  .entry.wide { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; }
+  .entry.wide:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 }
 .phone { position: relative; justify-self: center; width: 250px; margin: 0; display: grid; gap: 14px; justify-items: center; transform: rotate(-2.5deg); transition: transform .3s ease; }
 .entry:nth-child(even) .phone { transform: rotate(2deg); }
 .entry:hover .phone { transform: rotate(0deg) translateY(-4px); }
 .device { display: block; width: 100%; padding: 8px; border-radius: 44px; background: #1c1c1e; box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 24px 40px -22px rgba(38, 35, 31, .75); }
-.device img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 36px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 36px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 2px dashed var(--pen); outline-offset: 6px; }
+.slides img { flex: 0 0 100%; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; scroll-snap-align: center; scroll-snap-stop: always; }
+/* Laptop version for the desktop web app */
+.phone.laptop { width: min(100%, 540px); gap: 0; transform: rotate(-1.2deg); }
+.entry:nth-child(even) .phone.laptop { transform: rotate(1.2deg); }
+.entry:hover .phone.laptop { transform: rotate(0deg) translateY(-4px); }
+.laptop .device { width: 88%; padding: 12px 12px 14px; border-radius: 16px 16px 4px 4px; box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 24px 40px -26px rgba(38, 35, 31, .75); }
+.laptop .slides { border-radius: 3px; }
+.laptop .slides img { aspect-ratio: var(--ratio, 16 / 10); object-position: top left; }
+.laptop .base { display: block; width: 100%; height: 14px; margin-top: -1px; background: linear-gradient(#d4d4d8, #a1a1aa); border-radius: 2px 2px 12px 12px; box-shadow: 0 14px 24px -16px rgba(38, 35, 31, .7); }
+.laptop .base::before { content: ""; display: block; width: 18%; height: 5px; margin: 0 auto; background: #8e8e93; border-radius: 0 0 6px 6px; }
+.laptop figcaption { margin-top: 16px; }
+.laptop .dots { margin-top: 12px; }
+.dots { display: flex; gap: 10px; }
+.dots button { width: 14px; height: 14px; padding: 0; border: 2px solid var(--pen); border-radius: 50%; background: transparent; cursor: pointer; position: relative; }
+.dots button::after { content: ""; position: absolute; inset: -15px; }
+.dots button[aria-current="true"] { background: var(--pen); }
 .phone figcaption { font-family: var(--scrawl); font-size: 25px; color: var(--pen); line-height: 1; }
 .tape { position: absolute; top: -10px; left: 50%; z-index: 1; width: 104px; height: 28px; margin-left: -52px; background: var(--tape); transform: rotate(-4deg); }
 .entry:nth-child(even) .tape { transform: rotate(5deg); }
 
 .entry h2 { font-family: var(--hand); font-weight: 700; font-size: clamp(36px, 4.8vw, 50px); line-height: 1; display: flex; align-items: center; gap: 12px; }
 .entry h2 img { width: 40px; height: 40px; border-radius: 22.5%; box-shadow: 0 0 0 1px rgba(38, 35, 31, .12); flex: none; }
-.kind { font-family: var(--scrawl); color: var(--pen); font-size: 25px; margin-top: 6px; }
+/* Status: the same three facts for every app. Stage is a track: building, beta, live. */
+.status { margin: 14px 0 0; display: grid; gap: 4px; font-size: 16px; }
+.status div { display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: 10px; }
+.status dt { font-family: var(--scrawl); color: var(--ink-2); font-size: 21px; line-height: 1.2; }
+.status dd { margin: 0; }
+.stage { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; row-gap: 4px; }
+.stage li { position: relative; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.stage li + li { margin-left: 30px; }
+.stage li::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.stage li + li::after { content: ""; position: absolute; left: -25px; top: 50%; width: 20px; height: 2px; background: var(--ink-2); opacity: .4; }
+.stage li.done, .stage li[aria-current="step"] { color: var(--pen); }
+.stage li.done::before { background: currentColor; }
+.stage li[aria-current="step"] { font-weight: 700; }
+.stage li[aria-current="step"]::before { background: currentColor; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px currentColor; }
 .why { margin-top: 12px; max-width: 46ch; line-height: 1.6; }
 .go { display: inline-block; margin-top: 14px; font-family: var(--hand); font-size: 21px; color: var(--pen); text-decoration: none; border-bottom: 2px solid var(--pen); }
 .go:hover { border-bottom-style: dashed; }
